@@ -170,12 +170,14 @@ function restartGame() {
 
 
 addEventListener('touchstart', (e) => {
-    touchstartX = e.changedTouches[0].screenX
-    touchstartY = e.changedTouches[0].screenY
+    e.preventDefault()
+    touchstartX = e.changedTouches[0].clientX
+    touchstartY = e.changedTouches[0].clientY
 })
 addEventListener('touchend', (e) => {
-    touchendX = e.changedTouches[0].screenX
-    touchendY = e.changedTouches[0].screenY
+    e.preventDefault()
+    touchendX = e.changedTouches[0].clientX
+    touchendY = e.changedTouches[0].clientY
     handleGestures()
 })
 function handleGestures() {
@@ -189,19 +191,31 @@ function handleGestures() {
     if (Math.abs(xDiff) > Math.abs(yDiff)) {
         // Horizontal swipe
         if (Math.abs(xDiff) > minSwipeDistance) {
-            if (xDiff > 0 && direction !== 'left') {
-                direction = 'right'
-            } else if (xDiff < 0 && direction !== 'right') {
-                direction = 'left'
+            if (xDiff > 0) {
+                // Swiping right
+                if (direction !== 'left') {
+                    direction = 'right'
+                }
+            } else if (xDiff < 0) {
+                // Swiping left
+                if (direction !== 'right') {
+                    direction = 'left'
+                }
             }
         }
     } else {
         // Vertical swipe
         if (Math.abs(yDiff) > minSwipeDistance) {
-            if (yDiff > 0 && direction !== 'up') {
-                direction = 'down'
-            } else if (yDiff < 0 && direction !== 'down') {
-                direction = 'up'
+            if (yDiff > 0) {
+                // Swiping down
+                if (direction !== 'up') {
+                    direction = 'down'
+                }
+            } else if (yDiff < 0) {
+                // Swiping up
+                if (direction !== 'down') {
+                    direction = 'up'
+                }
             }
         }
     }
