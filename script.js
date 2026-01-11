@@ -11,6 +11,13 @@ const highScoreElement = document.querySelector('#high-score')
 const scoreElement = document.querySelector('#score')
 const timeElement = document.querySelector('#time')
 
+
+let touchstartX=0
+let touchstartY=0
+let touchendX=0
+let touchendY=0  
+
+
 let highScore = localStorage.getItem('highScore') || 0
 let score = 0
 let time = '00:00'
@@ -159,11 +166,9 @@ function restartGame() {
     }, 300)
 }
 
-//adding touch controls for mobile
-let touchstartX = 0
-let touchendX = 0
-let touchstartY = 0
-let touchendY = 0
+
+
+
 addEventListener('touchstart', (e) => {
     touchstartX = e.changedTouches[0].screenX
     touchstartY = e.changedTouches[0].screenY
@@ -173,31 +178,30 @@ addEventListener('touchend', (e) => {
     touchendY = e.changedTouches[0].screenY
     handleGestures()
 })
-
 function handleGestures() {
-    let xDiff = Math.abs(touchendX - touchstartX)
-    let yDiff = Math.abs(touchendY - touchstartY)
-
-    //check if horizontal swipe is greater than vertical swipe
-    if (xDiff > yDiff) {
-        //Swipe Right
-        if (xDiff > 0) {
-            direction = 'right'
-        } else {
-            if (direction !== 'right') {
+    let xDiff = touchendX - touchstartX
+    let yDiff = touchendY - touchstartY
+    
+    // Minimum swipe distance threshold
+    const minSwipeDistance = 30
+    
+    // Check if horizontal swipe is greater than vertical swipe
+    if (Math.abs(xDiff) > Math.abs(yDiff)) {
+        // Horizontal swipe
+        if (Math.abs(xDiff) > minSwipeDistance) {
+            if (xDiff > 0 && direction !== 'left') {
+                direction = 'right'
+            } else if (xDiff < 0 && direction !== 'right') {
                 direction = 'left'
             }
         }
-    }
-    // if vertical swipe is greater
-    else{
-        if (yDiff > 0){
-            if(direction!=='up')
-            direction='down'
-        }
-        else{
-            if(direction!=='down'){
-                direction='up'
+    } else {
+        // Vertical swipe
+        if (Math.abs(yDiff) > minSwipeDistance) {
+            if (yDiff > 0 && direction !== 'up') {
+                direction = 'down'
+            } else if (yDiff < 0 && direction !== 'down') {
+                direction = 'up'
             }
         }
     }
