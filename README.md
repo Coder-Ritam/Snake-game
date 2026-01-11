@@ -51,3 +51,6 @@ JavaScript
 let snake = [{x: 10, y: 10}, {x: 10, y: 9}, ...];
 
 On every frame, we calculate the new head position based on the current direction state, add it to the front of the array, and remove the last element (unless food was eaten).
+
+
+UPDAtE--ADDED mobile swipe controls
