@@ -51,7 +51,7 @@ On every frame, we calculate the new head position based on the current directio
 
 - [x] Mobile devices' touching controls
 - [x] Format existing codes
-- [ ] Split code module
+- [x] Split code module
 - [ ] Make snack movements codes only triggered in 'in-game' status, fix movement listener
 - [ ] Reset all internal params when game end
 - [ ] No 180-degree turns
